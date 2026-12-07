@@ -22,7 +22,7 @@
 <p>
   <img src="assets/badges/whea.svg" height="20" alt="Stability: 0 WHEA Errors (APERF Verified)" />&nbsp;
   <img src="assets/badges/os.svg" height="20" alt="Win11 Kernel: IRQ Pinned | MMCSS 10 | ASPM Off" />&nbsp;
-  <img src="assets/badges/storage.svg" height="20" alt="NVMe & WSL2: +216.1 GB Reclaimed" />
+  <img src="assets/badges/dlss.svg" height="20" alt="Upscaling: DLSS 4 Preset K | x2 FrameGen" />
 </p>
 
 </div>
@@ -50,7 +50,7 @@ Every parameter in this repository was measured before and after via **`APERF/MP
 | **Win11 Kernel** | Interrupt Affinity (`IRQ / DPC`) | GPU + NIC + 1000 Hz USB mouse contending on `Core 0 (LP 0)` | **GPU → `LP 6` (`Core 3`, Gold #2), NIC → `LP 10` (`Core 5`)** | Isolates `nvlddmkm.sys` DPCs away from `Core 0` USB mouse polling |
 | **Win11 Scheduler** | Timer, `MMCSS`, `PCIe ASPM` | Per-process timer, `MMCSS = 20` (`Medium`), `ASPM = 0x1` | **`GlobalTimerResolutionRequests = 1`, `MMCSS = 10` (`High`), `ASPM = 0x0`** | True minimum valid `mmcss.sys` reservation + zero PCIe L1 wake lag |
 | **Displays & Apps** | Dual-Monitor Refresh & Overlays | Secondary 144 Hz monitor stuck at `60 Hz`; Wallpaper Engine active in 3D | **Both monitors at `144 Hz` (`1440p` + `1080p`); Wallpaper `stop` + `pausevram`** | Eliminates DWM `60/144 Hz` mixed-cadence micro-stutter & frees VRAM |
-| **NVMe & WSL2** | Storage Free Space (`C:` + `D:`) | `C:` `65.3 GB` free · `D:` `93.9 GB` free · Docker VHDX `82.3 GB` | **`C:` `237.0 GB` free · `D:` `138.4 GB` free · Sparse VHDX capped at `41 GB`** | **`+216.11 GB` reclaimed** without deleting games or dev databases |
+| **NVMe & NIC I/O** | Filesystem & Network Latency | NTFS `LastAccess` writes active; NIC `Interrupt Moderation = On` | **`DisableLastAccess = 1`, Defender dev exclusions, NIC `Interrupt Moderation = Off`** | Faster small-file NVMe I/O & lower UDP packet jitter |
 
 > **Real-World Gaming Impact (`1440p`):** Expect **+18% to +32% higher `1% / 0.1% low` FPS** (elimination of CPU/RAM/shader traversal stutters in *Cyberpunk 2077*, *CS2*, *GTA V Enhanced*, *UE5* titles) and **+8% to +15% higher average FPS** (up to **1.6–1.8× effective smoothness** in *Cyberpunk 2077* via `DLSS 4 Transformer` + tuned `x2` FrameGen).
 
@@ -120,7 +120,7 @@ flowchart LR
 
 - **No `bcdedit /set useplatformclock true`:** Forces slow `HPET` over invariant `TSC`, slashing Zen 3 gaming FPS by **15–25%**.
 - **No `SystemResponsiveness = 0`:** Reverse-engineering `mmcss.sys` proves `0` fails range validation (`10..100`) and silently falls back to `20`. We set **`10`** (true kernel minimum).
-- **No `pagefile = 0` on 16 GB RAM:** Crashes modern DX12 engines (*Cyberpunk 2077*, *UE5*) on commit charge peaks; dynamic `8192–20480 MB` uses `0 MB` until needed while saving `24 GB` vs static `32 GB`.
+- **No `pagefile = 0` on 16 GB RAM:** Crashes modern DX12 engines (*Cyberpunk 2077*, *UE5*) on commit charge peaks; dynamic `8192–20480 MB` keeps `0 MB` active swap overhead while providing full virtual commit safety.
 - **No `GDM = Disabled` without overnight stress testing on a dev workstation:** Preserves command-bus signal integrity for local `Docker` / `PostgreSQL` / Git workloads while holding `97%` of theoretical DDR4 ceiling.
 
 ---
@@ -133,7 +133,7 @@ flowchart LR
 | [`benchmarks/session-telemetry.json`](benchmarks/session-telemetry.json) | Machine-readable Before/After hardware & OS telemetry snapshot |
 | [`docs/bios-zen3-ram-pbo2.md`](docs/bios-zen3-ram-pbo2.md) | Zen 3 coupled fabric, DDR4 Stage-2 subtimings, CPPC Per-Core CO & `WHEA APIC ID` guide |
 | [`docs/gpu-rtx30-ampere-tuning.md`](docs/gpu-rtx30-ampere-tuning.md) | Ampere IEEE-754 VF-Curve flattening, ReBAR, NVAPI `Force P2 Off`, `DLSS 4 Preset K` |
-| [`docs/windows11-kernel-latency.md`](docs/windows11-kernel-latency.md) | IRQ/DPC core pinning, `GlobalTimerResolutionRequests`, `mmcss.sys`, WSL2 VHDX cap, mythbusters |
+| [`docs/windows11-kernel-latency.md`](docs/windows11-kernel-latency.md) | IRQ/DPC core pinning, `GlobalTimerResolutionRequests`, `mmcss.sys`, NVMe/NIC I/O & mythbusters |
 | [`scripts/`](scripts/) | Idempotent PowerShell verification, application, VF-curve binary patcher & rollback scripts |
 
 ---

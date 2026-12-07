@@ -95,14 +95,8 @@
       "nic_irq_affinity_after": "Pinned DevicePolicy=4 -> LP 10 (Physical Core 5) + Interrupt Moderation Disabled",
       "kernel_timer_before": "Win11 isolated per-process timer, MMCSS SystemResponsiveness=20, Games=Medium/Prio 2",
       "kernel_timer_after": "GlobalTimerResolutionRequests=1, MMCSS SystemResponsiveness=10, Games=High/Prio 6",
-      "drive_c_free_gb_before": 65.30,
-      "drive_c_free_gb_after": 237.01,
-      "drive_d_free_gb_before": 93.95,
-      "drive_d_free_gb_after": 138.35,
-      "total_disk_reclaimed_gb": 216.11,
-      "docker_wsl2_vhdx_gb_before": 82.25,
-      "docker_wsl2_vhdx_gb_after": 50.17,
-      "docker_wsl2_vhdx_cap_gb": 41.0
+      "ntfs_last_access_updates": "Disabled (fsutil disablelastaccess = 1)",
+      "virtual_memory_pagefile": "Dynamic 8192-20480 MB (0 MB active swap usage, DX12 commit safe)"
     }
   }
 }

@@ -22,7 +22,7 @@
 <p>
   <img src="assets/badges/whea.svg" height="20" alt="Stability: 0 WHEA Errors (APERF Verified)" />&nbsp;
   <img src="assets/badges/os.svg" height="20" alt="Win11 Kernel: IRQ Pinned | MMCSS 10 | ASPM Off" />&nbsp;
-  <img src="assets/badges/storage.svg" height="20" alt="NVMe & WSL2: +216.1 GB Reclaimed" />
+  <img src="assets/badges/dlss.svg" height="20" alt="Upscaling: DLSS 4 Preset K | x2 FrameGen" />
 </p>
 
 </div>
@@ -50,7 +50,7 @@
 | **Ядро Win11 (`IRQ`)** | Аппаратные прерывания (`ISR / DPC`) | Видеокарта + сеть + USB-мышь 1000 Гц толкались на `Core 0` | **GPU → `LP 6` (`Core 3`, Gold #2), Сеть → `LP 10` (`Core 5`)** | Разгружено `Core 0` под USB-мышь, срезаны пики `0.1% low` |
 | **Планировщик и PCIe** | Таймер, `MMCSS`, `PCIe ASPM` | Изолированный таймер, `MMCSS=20` (`Medium`), `ASPM=0x1` | **`GlobalTimerResolutionRequests=1`, `MMCSS=10` (`High`), `ASPM=0x0`** | Минимально валидный резерв `mmcss.sys` + нет микросна шины PCIe |
 | **Экраны и фон** | Герцовка мониторов и фоновые сервисы | Второй монитор на `60 Hz`; Wallpaper Engine и 6 служб в фоне | **Оба экрана `144 Hz` (`1440p` + `1080p`); Wallpaper `stop` + `pausevram`** | Убран рассинхрон `60/144 Hz` DWM и лишний расход ОЗУ/VRAM |
-| **NVMe и Docker** | Свободное место на `C:` и `D:` | `C:` `65.3 GB` · `D:` `93.9 GB` · Docker VHDX `82.3 GB` | **`C:` `237.0 GB` · `D:` `138.4 GB` · Sparse VHDX ограничен `41 GB`** | **Освобождено `+216.11 GB`** без потери игр и рабочих БД |
+| **NVMe и Сеть** | Задержки файловой системы и сетевого стека | Запись `LastAccess` на каждый read; `Interrupt Moderation = On` | **`DisableLastAccess = 1`, исключения кэшей сборки, `Interrupt Moderation = Off`** | Быстрее мелкий I/O на NVMe и ниже джиттер пакетов в онлайне |
 
 ---
 

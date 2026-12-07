@@ -34,15 +34,14 @@ Using standard Windows `Interrupt Management\Affinity Policy` (`DevicePolicy = 4
 
 ---
 
-## 4. Workstation Storage & WSL2/Docker Hygiene (`+216.11 GB` Reclaimed)
+## 4. NVMe Filesystem & Network Low-Latency I/O
 
-| Action | Space Reclaimed / Result | Engineering Rationale |
-|---|---:|---|
-| Dynamic Pagefile (`8192–20480 MB`) + `powercfg -h off` | `+30.2 GB` on `C:` | Replaces static `32 GB` `pagefile.sys` + `6.4 GB` `hiberfil.sys` while preserving virtual commit headroom for DX12 games (currently `CurrentUsage = 0 MB`). |
-| Cursor SQLite `state.vscdb` table compaction + `VACUUM INTO` | `+9.49 GB` on `C:` | Truncated bloated `cursorDiskKV`/`composerHeaders` while preserving 100% of `ItemTable` auth/settings (`7.28 GB` → `3.68 MB`, `PRAGMA quick_check = ok`). |
-| Unused Creative Cloud / AI caches / orphaned `.venv` / WSL cleanup | `+144.3 GB` across `C:` & `D:` | Restores NVMe SLC cache breathing room (`C:` 86% full → 50% free; `D:` 80% full → 71% used). |
-| WSL2 Docker sparse VHDX + BuildKit/dead-container cleanup + `fstrim` | `+32.08 GB` physical shrink on `D:` | Capped Docker Desktop at `41 GB` (`DiskSizeMiB: 41984`, `defaultVhdSize=41GB`, `sparseVhd=true`, `defaultKeepStorage: 10GB`), shrinking `docker_data.vhdx` from `82.25 GB` → `50.17 GB` (`14.4 GB` active data). |
-| `fsutil behavior set disablelastaccess 1` + Defender cache exclusions | Faster `git status` / `uv` / `pytest` | Stops redundant NTFS metadata writes on every small Python/Node file read. |
+| Optimization | Configuration | Performance Rationale |
+|---|---|---|
+| **NTFS Metadata Overhead** | `fsutil behavior set disablelastaccess 1` | Stops redundant NTFS timestamp writes on every small-file read (`git status`, shader loading, Python/Node package imports). |
+| **Defender Build/Cache Exclusions** | Exclude local package caches (`uv`, `pip`) & dev workspaces | Eliminates synchronous `MsMpEng.exe` minifilter scan stalls during local builds and test runs. |
+| **Dynamic Virtual Commit (`pagefile.sys`)** | `8192–20480 MB` dynamic (`CurrentUsage = 0 MB`) | Keeps active gameplay 100% in physical `DDR4-3600` RAM while preventing DX12 virtual commit-charge crashes. |
+| **NIC Low-Latency Interrupts** | `*InterruptModeration = 0` (`Disabled`), `*SpeedDuplex = 0` (`Auto`) | Delivers incoming UDP game packets immediately instead of coalescing frames in NIC hardware buffers. |
 
 ---
 

@@ -57,10 +57,10 @@
     <text x="570" y="57" fill="#F59E0B" font-family="Inter, 'Segoe UI', sans-serif" font-size="25" font-weight="800">900 mV · 8G BAR</text>
     <text x="570" y="77" fill="#CBD5E1" font-family="Consolas, monospace" font-size="11.5">1905 MHz Flat · P2 Off · DLSS 4 K</text>
 
-    <!-- Card 4: OS & Storage -->
+    <!-- Card 4: OS & Kernel Latency -->
     <rect x="828" y="0" width="260" height="92" rx="10" fill="#0B1324" stroke="#1E293B" stroke-width="1.5" />
-    <text x="846" y="26" fill="#64748B" font-family="Consolas, monospace" font-size="11.5" font-weight="700">WIN 11 KERNEL · IRQ · NVME</text>
-    <text x="846" y="57" fill="#A855F7" font-family="Inter, 'Segoe UI', sans-serif" font-size="25" font-weight="800">+216.1 GB</text>
-    <text x="846" y="77" fill="#CBD5E1" font-family="Consolas, monospace" font-size="11.5">Reclaimed · GPU IRQ→Core3 · ASPM 0</text>
+    <text x="846" y="26" fill="#64748B" font-family="Consolas, monospace" font-size="11.5" font-weight="700">WIN 11 KERNEL · IRQ · TIMER</text>
+    <text x="846" y="57" fill="#A855F7" font-family="Inter, 'Segoe UI', sans-serif" font-size="25" font-weight="800">LP 6 IRQ · 0.5ms</text>
+    <text x="846" y="77" fill="#CBD5E1" font-family="Consolas, monospace" font-size="11.5">GPU→Core3 · MMCSS 10 · ASPM Off</text>
   </g>
 </svg>
