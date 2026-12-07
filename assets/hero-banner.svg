@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090D16" />
+      <stop offset="55%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#111C33" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22C55E" />
+      <stop offset="50%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E293B" stroke-width="0.8" opacity="0.65" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="340" rx="16" fill="url(#bg)" />
+  <rect width="1200" height="340" rx="16" fill="url(#grid)" />
+  <rect x="0" y="0" width="1200" height="4" rx="2" fill="url(#accent)" />
+
+  <!-- Top Telemetry Header -->
+  <g transform="translate(56, 46)">
+    <rect x="0" y="0" width="234" height="28" rx="6" fill="#0D2818" stroke="#22C55E" stroke-width="1" />
+    <circle cx="15" cy="14" r="4.5" fill="#22C55E" />
+    <text x="28" y="18.5" fill="#86EFAC" font-family="Consolas, 'JetBrains Mono', monospace" font-size="12" font-weight="700">HARDWARE-VERIFIED · 0 WHEA</text>
+
+    <rect x="248" y="0" width="290" height="28" rx="6" fill="#0C1E35" stroke="#38BDF8" stroke-width="1" />
+    <text x="262" y="18.5" fill="#7DD3FC" font-family="Consolas, 'JetBrains Mono', monospace" font-size="12" font-weight="700">ZEN 3 VERMEER × AMPERE GA104 × WIN 11</text>
+  </g>
+
+  <!-- Main Title -->
+  <text x="56" y="132" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="48" font-weight="800" letter-spacing="-1">
+    Zen3 × Ampere Overdrive
+  </text>
+  <text x="56" y="170" fill="#94A3B8" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="400">
+    Zero-Snake-Oil BIOS, Subtiming, Per-Core Curve Optimizer, VF-Curve &amp; Windows 11 Kernel Latency Playbook
+  </text>
+
+  <!-- 4 Metric Cards -->
+  <g transform="translate(56, 206)">
+    <!-- Card 1: CPU -->
+    <rect x="0" y="0" width="258" height="92" rx="10" fill="#0B1324" stroke="#1E293B" stroke-width="1.5" />
+    <text x="18" y="26" fill="#64748B" font-family="Consolas, monospace" font-size="11.5" font-weight="700">RYZEN 5 5600 · PER-CORE CO</text>
+    <text x="18" y="57" fill="#22C55E" font-family="Inter, 'Segoe UI', sans-serif" font-size="25" font-weight="800">4650 MHz</text>
+    <text x="18" y="77" fill="#CBD5E1" font-family="Consolas, monospace" font-size="11.5">12T All-Core Effective (APERF)</text>
+
+    <!-- Card 2: RAM -->
+    <rect x="276" y="0" width="258" height="92" rx="10" fill="#0B1324" stroke="#1E293B" stroke-width="1.5" />
+    <text x="294" y="26" fill="#64748B" font-family="Consolas, monospace" font-size="11.5" font-weight="700">DDR4 2667 → 3600 1:1 TIGHT</text>
+    <text x="294" y="57" fill="#38BDF8" font-family="Inter, 'Segoe UI', sans-serif" font-size="25" font-weight="800">CL16 · 300 ns</text>
+    <text x="294" y="77" fill="#CBD5E1" font-family="Consolas, monospace" font-size="11.5">FCLK 1800 · tRC 58 · tFAW 16 · SCL 4</text>
+
+    <!-- Card 3: GPU -->
+    <rect x="552" y="0" width="258" height="92" rx="10" fill="#0B1324" stroke="#1E293B" stroke-width="1.5" />
+    <text x="570" y="26" fill="#64748B" font-family="Consolas, monospace" font-size="11.5" font-weight="700">RTX 3060 Ti · VF CURVE + NVAPI</text>
+    <text x="570" y="57" fill="#F59E0B" font-family="Inter, 'Segoe UI', sans-serif" font-size="25" font-weight="800">900 mV · 8G BAR</text>
+    <text x="570" y="77" fill="#CBD5E1" font-family="Consolas, monospace" font-size="11.5">1905 MHz Flat · P2 Off · DLSS 4 K</text>
+
+    <!-- Card 4: OS & Storage -->
+    <rect x="828" y="0" width="260" height="92" rx="10" fill="#0B1324" stroke="#1E293B" stroke-width="1.5" />
+    <text x="846" y="26" fill="#64748B" font-family="Consolas, monospace" font-size="11.5" font-weight="700">WIN 11 KERNEL · IRQ · NVME</text>
+    <text x="846" y="57" fill="#A855F7" font-family="Inter, 'Segoe UI', sans-serif" font-size="25" font-weight="800">+216.1 GB</text>
+    <text x="846" y="77" fill="#CBD5E1" font-family="Consolas, monospace" font-size="11.5">Reclaimed · GPU IRQ→Core3 · ASPM 0</text>
+  </g>
+</svg>

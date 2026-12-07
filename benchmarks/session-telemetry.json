@@ -1,0 +1,108 @@
+{
+  "platform": {
+    "cpu": "AMD Ryzen 5 5600 (6C/12T, Zen 3 Vermeer)",
+    "cooler": "ID-COOLING SE-224-XTS ARGB WHITE (4 heatpipes, 220W TDP)",
+    "motherboard": "ASRock B550M Steel Legend (BIOS P3.90, AGESA ComboAM4v2PI 1.2.0.F)",
+    "ram": "2x8 GB (16 GB) A-DATA DDR4-4133 Single-Rank (A2/B2)",
+    "gpu": "Gigabyte NVIDIA GeForce RTX 3060 Ti 8 GB GDDR6 (GA104, PCIe 4.0 x16, Driver 621.24)",
+    "storage": [
+      "ADATA LEGEND 710 512 GB NVMe (OS / C:)",
+      "XPG GAMMIX S11 Pro 512 GB NVMe w/ DRAM Cache (Projects & Games / D:)"
+    ],
+    "displays": [
+      "SKG AQ27N1 2560x1440 @ 144 Hz",
+      "AOC 24G2W1G3 1920x1080 @ 144 Hz"
+    ],
+    "os": "Windows 11 Pro x64"
+  },
+  "cppc_silicon_ranking_event55": [
+    { "physical_core": 0, "logical_processors": [0, 1], "cppc_perf_score": 145, "tier": "Silver (#3)", "curve_optimizer": -18 },
+    { "physical_core": 1, "logical_processors": [2, 3], "cppc_perf_score": 150, "tier": "Gold (#1 Preferred)", "curve_optimizer": -15 },
+    { "physical_core": 2, "logical_processors": [4, 5], "cppc_perf_score": 137, "tier": "Standard (#5)", "curve_optimizer": -24 },
+    { "physical_core": 3, "logical_processors": [6, 7], "cppc_perf_score": 150, "tier": "Gold (#2 Preferred / GPU IRQ Target)", "curve_optimizer": -15 },
+    { "physical_core": 4, "logical_processors": [8, 9], "cppc_perf_score": 133, "tier": "Coolest (#6)", "curve_optimizer": -25 },
+    { "physical_core": 5, "logical_processors": [10, 11], "cppc_perf_score": 141, "tier": "Standard (#4 / NIC IRQ Target)", "curve_optimizer": -22 }
+  ],
+  "metrics_before_vs_after": {
+    "cpu": {
+      "power_limits_before": "Stock (PPT 76W / TDC 60A / EDC 90A)",
+      "power_limits_after": "PBO2 Manual (PPT 95W / TDC 60A / EDC 95A, +200 MHz Override)",
+      "single_core_max_mhz_before": 4450,
+      "single_core_effective_mhz_after": 4650,
+      "all_core_12t_effective_mhz_before": 4175,
+      "all_core_12t_effective_mhz_after": 4650,
+      "clock_stretching_detected": false,
+      "whea_errors": 0
+    },
+    "memory": {
+      "speed_mt_s_before": 2667,
+      "speed_mt_s_after": 3600,
+      "fclk_mhz_before": 1333,
+      "fclk_mhz_after": 1800,
+      "coupled_mode_1_to_1_to_1": true,
+      "timings_before": {
+        "primary": "19-19-19-43 (JEDEC)",
+        "tRC": 83,
+        "tRRDS_tRRDL_tFAW": "6-9-38",
+        "tRFC_clocks": 630,
+        "tRFC_ns": 350.7,
+        "tRDRDSCL_tWRWRSCL": "5-5",
+        "tWTRS_tWTRL": "5-14",
+        "tWR": 26,
+        "tRTP": 14
+      },
+      "timings_after": {
+        "primary": "16-19-19-19-38 (1T, GDM Enabled, PowerDown Disabled)",
+        "tRC": 58,
+        "tRRDS_tRRDL_tFAW": "4-6-16",
+        "tRFC_clocks": 540,
+        "tRFC_ns": 300.57,
+        "tRDRDSCL_tWRWRSCL": "4-4",
+        "tWTRS_tWTRL": "4-12",
+        "tWR": 16,
+        "tRTP": 8
+      },
+      "voltages_v": {
+        "VDIMM": 1.35,
+        "VSOC": 1.106,
+        "CLDO_VDDP": 0.998,
+        "VDDG_CCD": 0.998,
+        "VDDG_IOD": 0.998
+      }
+    },
+    "gpu": {
+      "resizable_bar_mib_before": 256,
+      "resizable_bar_mib_after": 8192,
+      "vf_curve_before": "Leaky shelf above 1031 mV stepping to 1965 MHz + locked 57% fan speed",
+      "vf_curve_after": "IEEE-754 binary flattened 900 mV @ 1905.0 MHz ceiling (+1003 MHz GDDR6) + 0% Zero-RPM idle fan",
+      "idle_power_w": 40.58,
+      "idle_fan_pct_before": 57,
+      "idle_fan_pct_after": 0,
+      "nvapi_cuda_force_p2_state_before": "On (0x1, -200 MHz VRAM drop during CUDA/VSR/Discord/Ollama)",
+      "nvapi_cuda_force_p2_state_after": "Off (0x0, full P0 memory clock)",
+      "nvapi_shader_cache_mb_before": 8192,
+      "nvapi_shader_cache_mb_after": 10240,
+      "nvapi_global_dlss_override": "Enabled (0x1) -> Preset K (0xB, DLSS 4 Transformer)",
+      "cyberpunk_2077_tuning": "DLSS 4 Transformer (Sharpness 0.25) + dlssg_sm86 Ampere FrameGen x2 (Optimized=1, Logging=0)"
+    },
+    "os_and_storage": {
+      "secondary_monitor_hz_before": 60,
+      "secondary_monitor_hz_after": 144,
+      "windows_power_plan_before": "Ultimate Performance (locks cores awake, blocks single-core boost headroom)",
+      "windows_power_plan_after": "Balanced + PCIe ASPM Off (0x0)",
+      "gpu_irq_affinity_before": "Default (Core 0 / LP 0 shared with USB 1000Hz polling)",
+      "gpu_irq_affinity_after": "Pinned DevicePolicy=4 -> LP 6 (Physical Core 3, CPPC 150 Gold #2)",
+      "nic_irq_affinity_after": "Pinned DevicePolicy=4 -> LP 10 (Physical Core 5) + Interrupt Moderation Disabled",
+      "kernel_timer_before": "Win11 isolated per-process timer, MMCSS SystemResponsiveness=20, Games=Medium/Prio 2",
+      "kernel_timer_after": "GlobalTimerResolutionRequests=1, MMCSS SystemResponsiveness=10, Games=High/Prio 6",
+      "drive_c_free_gb_before": 65.30,
+      "drive_c_free_gb_after": 237.01,
+      "drive_d_free_gb_before": 93.95,
+      "drive_d_free_gb_after": 138.35,
+      "total_disk_reclaimed_gb": 216.11,
+      "docker_wsl2_vhdx_gb_before": 82.25,
+      "docker_wsl2_vhdx_gb_after": 50.17,
+      "docker_wsl2_vhdx_cap_gb": 41.0
+    }
+  }
+}

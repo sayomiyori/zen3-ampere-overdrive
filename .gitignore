@@ -1,0 +1,6 @@
+backups/
+*.bak
+*.nip
+*.reg
+.DS_Store
+Thumbs.db
