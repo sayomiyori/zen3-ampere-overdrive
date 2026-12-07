@@ -15,11 +15,14 @@
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/CPU-Ryzen%205%205600%20%40%204650%20MHz%20All--Core-22C55E?style=flat-square&logo=amd&logoColor=22C55E&labelColor=0F172A" alt="Ryzen 5 5600 4650 MHz All-Core Effective" />
-  <img src="https://img.shields.io/badge/RAM-DDR4--3600%20CL16%201%3A1%20(300ns%20tRFC)-38BDF8?style=flat-square&labelColor=0F172A" alt="DDR4-3600 CL16 Tight 1:1" />
-  <img src="https://img.shields.io/badge/GPU-RTX%203060%20Ti%20900mV%20%7C%208G%20ReBAR%20%7C%20DLSS%204%20K-F59E0B?style=flat-square&logo=nvidia&logoColor=F59E0B&labelColor=0F172A" alt="RTX 3060 Ti 900mV ReBAR DLSS 4" />
-  <img src="https://img.shields.io/badge/WHEA%20Errors-0%20Verified-22C55E?style=flat-square&labelColor=0F172A" alt="0 WHEA Errors" />
-  <img src="https://img.shields.io/badge/NVMe%20Reclaimed-%2B216.1%20GB-A855F7?style=flat-square&labelColor=0F172A" alt="+216.1 GB Reclaimed" />
+  <img src="assets/badges/cpu.svg" height="20" alt="CPU: Ryzen 5 5600 @ 4650 MHz All-Core" />&nbsp;
+  <img src="assets/badges/ram.svg" height="20" alt="RAM: DDR4-3600 CL16 1:1 (300ns tRFC)" />&nbsp;
+  <img src="assets/badges/gpu.svg" height="20" alt="GPU: RTX 3060 Ti 900mV | 8G ReBAR | DLSS 4 K" />
+</p>
+<p>
+  <img src="assets/badges/whea.svg" height="20" alt="Stability: 0 WHEA Errors (APERF Verified)" />&nbsp;
+  <img src="assets/badges/os.svg" height="20" alt="Win11 Kernel: IRQ Pinned | MMCSS 10 | ASPM Off" />&nbsp;
+  <img src="assets/badges/storage.svg" height="20" alt="NVMe & WSL2: +216.1 GB Reclaimed" />
 </p>
 
 </div>

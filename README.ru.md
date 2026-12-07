@@ -14,6 +14,17 @@
   <a href="docs/windows11-kernel-latency.md">Ядро Win11 &amp; IRQ (EN)</a>
 </p>
 
+<p>
+  <img src="assets/badges/cpu.svg" height="20" alt="CPU: Ryzen 5 5600 @ 4650 MHz All-Core" />&nbsp;
+  <img src="assets/badges/ram.svg" height="20" alt="RAM: DDR4-3600 CL16 1:1 (300ns tRFC)" />&nbsp;
+  <img src="assets/badges/gpu.svg" height="20" alt="GPU: RTX 3060 Ti 900mV | 8G ReBAR | DLSS 4 K" />
+</p>
+<p>
+  <img src="assets/badges/whea.svg" height="20" alt="Stability: 0 WHEA Errors (APERF Verified)" />&nbsp;
+  <img src="assets/badges/os.svg" height="20" alt="Win11 Kernel: IRQ Pinned | MMCSS 10 | ASPM Off" />&nbsp;
+  <img src="assets/badges/storage.svg" height="20" alt="NVMe & WSL2: +216.1 GB Reclaimed" />
+</p>
+
 </div>
 
 ---
